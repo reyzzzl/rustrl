@@ -7,7 +7,7 @@
 ## What is this?
 so basically is a mini URL shortener base full with rust, is accept long url and you give 8 character code and is direct with count clicks
 
-## Stack
+##  Stack
 
 
 | Htpp server | axum 0.8 |
@@ -61,3 +61,15 @@ curl -i -X POST localhost:3000/api/links \
 
 if you not use code is automatically use nanoid for random path
 > u can use expiry_at with standart rfc 3339
+
+## file structure
+```
+rustrl/Cargo.toml #dependention
+rustrl/main.rs #entry
+rustrl/src/config.rs #read env
+rustrl/src/db.rs # open sqlite
+rustrl/src/error.rs #error
+rustrl/models.rs #create model
+rustrl/src/routes/links.rs #post api/links and get delete in /api/links/{code}
+rustrl/src/services/links.rs #validation query and unit test
+```
